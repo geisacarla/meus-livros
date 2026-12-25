@@ -1,6 +1,6 @@
 // Guarda o app e as capas para funcionar sem internet. Os dados ficam no IndexedDB, não aqui.
-const APP='app-v1',CAPAS='capas-v1';
-const ARQ=['./','manifest.webmanifest','icone-180.png','icone-192.png','fontes/literata.woff2','fontes/atkinson-400.woff2','fontes/atkinson-700.woff2'];
+const APP='app-v2',CAPAS='capas-v1';
+const ARQ=['./','sync.js','manifest.webmanifest','icone-180.png','icone-192.png','fontes/literata.woff2','fontes/atkinson-400.woff2','fontes/atkinson-700.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==APP&&n!==CAPAS).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
