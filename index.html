@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Meus livros do Kindle</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Catálogo pessoal de livros do Kindle, com opiniões e fotos.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meus livros">
+<meta name="theme-color" content="#ffa3b5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#6b2740" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<style>
+@font-face{font-family:Literata;src:url(fontes/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fontes/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1a20);--ink:light-dark(#1f1a22,#f5eff3);--sub:light-dark(#655c69,#b9aebc);--band:light-dark(#ffa3b5,#6b2740);--soft:light-dark(#f4eff2,#2b2630);--line:light-dark(#ddd3da,#443c49);--hot:light-dark(#b3123f,#ff9db1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;background:var(--soft);padding:8px 16px;cursor:pointer}
+button.p{background:var(--ink);color:var(--bg);font-weight:700}
+button.link{background:none;padding:8px 0;text-decoration:underline;color:var(--hot)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px}
+a{color:var(--hot)}
+header{background:var(--band);padding:calc(18px + env(safe-area-inset-top)) max(16px,4vw) 0}
+.in{max-width:1180px;margin:auto}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(28px,7vw,40px)}
+#quando{margin:4px 0 14px;font-size:15px}
+nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+nav button{flex:none;background:none;border-radius:10px 10px 0 0;padding:8px 13px}
+@media(max-width:480px){nav{gap:0;justify-content:space-between}nav button{padding:8px 9px;font-size:15px}}
+nav button[aria-pressed=true]{background:var(--bg);font-weight:700}
+main{padding:16px max(16px,4vw) 80px}
+.filtros{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:8px;margin-bottom:20px}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:22px 14px}
+@media(min-width:700px){#grade{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:30px 22px}}
+.livro{background:none;padding:0;border-radius:4px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;content-visibility:auto;contain-intrinsic-size:110px 230px}
+.livro b,.livro small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.livro b{font-size:14px;line-height:1.25;margin-top:8px}.livro small{font-size:13px;color:var(--sub);-webkit-line-clamp:1;margin-top:2px}
+.capa{position:relative;display:block;width:100%;flex:none;aspect-ratio:2/3;overflow:hidden;border-radius:3px;background:var(--soft);box-shadow:0 1px 5px #0004}
+.capa img,.capa .tit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa .tit{padding:12px 9px;background:var(--band);color:var(--ink);font:700 14px/1.2 Literata,Georgia,serif;overflow:hidden;overflow-wrap:anywhere}
+.capa .cinza{filter:grayscale(1) contrast(.8);opacity:.6}
+.est{display:block;font-size:13px;margin-top:2px;color:var(--hot);font-weight:700}
+.vazio{display:grid;gap:18px;max-width:520px;margin:12px auto;text-align:center}
+.vazio svg{width:100%;height:auto}.vazio h2{font-size:27px}.vazio p{margin:0}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,100%);max-width:100%;height:100%;max-height:100%;margin:0 auto;overflow-y:auto}
+dialog::backdrop{background:#000a}
+.dl{padding:calc(14px + env(safe-area-inset-top)) 18px calc(60px + env(safe-area-inset-bottom));display:grid;gap:22px}
+.fecha{justify-self:end}
+.cab{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:end}
+.cab h2{font-size:24px;overflow-wrap:anywhere}.cab p{margin:6px 0 0;color:var(--sub)}
+#kin .dl>:is(button,h2){order:-2}
+.dl h3{font-size:19px;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{padding:8px 4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.est5{display:flex}.est5 button{background:none;padding:0;width:46px;font-size:30px;line-height:1;color:var(--line)}.est5 button.on{color:var(--hot)}
+#opiniao{min-height:150px;resize:vertical}
+.nota{margin:6px 0 0;font-size:14px;color:var(--sub)}
+#fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+#fotos figure{margin:0}#fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+#fotos div{display:flex;justify-content:space-between;gap:8px}#fotos button{font-size:14px}
+#fotos a{display:block}
+.dl ol{margin:0;padding-left:22px;display:grid;gap:12px}
+.linha{display:flex;gap:8px;flex-wrap:wrap}
+#instala{background:var(--ink);color:var(--bg);padding:14px 18px;text-align:center}
+#aviso{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:12px 16px;text-align:center}
+#colar{min-height:76px}
+</style></head><body>
+<div id="aviso" role="status" hidden></div>
+<div id="instala" hidden>Antes de começar: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>. Depois use sempre pelo ícone, porque é nele que seus dados ficam guardados.</div>
+<header><div class="in"><div class="top"><h1>Meus livros</h1><button class="p" id="atualizar">Atualizar do Kindle</button></div>
+<p id="quando">Abrindo sua estante…</p><nav id="abas" aria-label="Estado de leitura"></nav></div></header>
+<main><div class="in">
+<div class="filtros" id="filtros" hidden><input id="busca" type="search" placeholder="Título ou autor" aria-label="Buscar por título ou autor"><select id="ordem" aria-label="Ordenar"><option value="r">Recentes</option><option value="t">Título</option><option value="a">Autor</option><option value="e">Estrelas</option></select></div>
+<div id="grade"></div>
+<p id="nada" hidden>Nenhum livro aqui.</p>
+<section class="vazio" id="vazio" hidden>
+<svg viewBox="0 0 520 250" aria-hidden="true"><path fill="#ffa3b5" d="M0 0h520v250H0z"/><path fill="#6b2740" d="M0 214h520v36H0z"/><path fill="#4c1a2d" d="M0 214h520v7H0z"/><g><path fill="#fff" d="M38 60h44v154H38z"/><path fill="#1f1a22" d="M38 82h44v9H38zM38 184h44v9H38z"/><path fill="#b3123f" d="M86 38h34v176H86z"/><path fill="#ffd9e0" d="M95 58h16v70H95z"/><path fill="#2f6f73" d="M124 76h52v138h-52z"/><path fill="#d5ecea" d="M136 96h28v36h-28z"/><path fill="#f2c4a0" d="m184 214 38-150 38 10-38 150z" transform="translate(-6 -8)"/></g><g><rect x="292" y="42" width="128" height="172" rx="10" fill="#1f1a22"/><rect x="303" y="54" width="106" height="138" fill="#f4eff2"/><path stroke="#655c69" stroke-width="5" d="M316 78h80M316 94h72M316 110h80M316 126h58M316 150h80M316 166h40"/><path stroke="#ff7e98" stroke-width="13" opacity=".55" d="M314 110h84"/></g><path fill="#fff" d="M444 176h42v38h-42z"/><path fill="none" stroke="#fff" stroke-width="7" d="M486 184h10v18h-10"/></svg>
+<h2>Traga sua biblioteca para cá</h2><p>As capas começam em cinza e ganham cor conforme você lê.</p>
+<div class="linha" style="justify-content:center"><button class="p" id="comecar">Conectar ao Kindle</button><button id="mao1">Incluir à mão</button></div></section>
+<p><button class="link" id="mao2" hidden>Incluir um livro à mão</button></p><p><button class="link" id="abrecopia">Cópia de segurança</button></p>
+</div></main>
+
+<dialog id="det" aria-labelledby="dt"><div class="dl"><button class="fecha" data-f>Fechar</button>
+<div class="cab"><span class="capa" id="dcapa"></span><div><h2 id="dt"></h2><p id="da"></p><p id="dp"></p></div></div>
+<section><h3>Estado</h3><div class="seg" id="dest"></div><button class="link" id="auto">Voltar a seguir o Kindle</button></section>
+<section><h3>Minha nota</h3><div class="est5" id="dstar"></div></section>
+<section><h3><label for="opiniao">Minha opinião</label></h3><textarea id="opiniao" maxlength="50000" placeholder="O que ficou deste livro?"></textarea><p class="nota" id="salvo" role="status"></p></section>
+<section><h3>Fotos</h3><div id="fotos"></div><button id="addfoto">Adicionar fotos</button><input id="arq" type="file" accept="image/*" multiple hidden><p class="nota" id="fmsg" role="status"></p></section>
+<button class="link" id="excluir" hidden>Excluir este livro</button></div></dialog>
+
+<dialog id="kin" aria-labelledby="kt"><div class="dl"><button class="fecha" data-f>Fechar</button>
+<h2 id="kt">Atualizar do Kindle</h2>
+<section><h3>Sempre que quiser atualizar</h3><ol>
+<li>No Safari, abra <b>ler.amazon.com.br</b> e entre na sua conta. Se seus livros são da loja americana, use <b>read.amazon.com</b>.</li>
+<li>Toque na barra de endereço, digite <b>Catálogo</b> e escolha o favorito com esse nome.</li>
+<li>Espere a contagem terminar e toque em <b>Copiar meus livros</b>.</li>
+<li>Volte a este app e toque em <b>Colar lista do Kindle</b>.</li></ol></section>
+<div><button class="p" id="bcolar" style="width:100%">Colar lista do Kindle</button><p class="nota"><label for="colar">Se o botão não funcionar, segure o dedo aqui e toque em Colar:</label></p><textarea id="colar"></textarea><p class="nota" id="kmsg" role="status"></p></div>
+<section id="prim"><h3>Só na primeira vez: criar o favorito</h3><ol>
+<li><button class="p" id="copiar">Copiar o código do favorito</button><p class="nota" id="cmsg" role="status"></p></li>
+<li>No Safari, abra qualquer página, toque em Compartilhar e em <b>Adicionar aos Favoritos</b>. Dê o nome <b>Catálogo</b> e salve.</li>
+<li>Abra a lista de Favoritos do Safari, toque em Editar e escolha <b>Catálogo</b>.</li>
+<li>Apague o endereço, cole o código no lugar e salve.</li></ol>
+<p class="nota">O código só roda quando você toca nele. Ele lê títulos, autores, endereços das capas e a última página lida. Sua senha não passa por aqui.</p></section></div></dialog>
+
+<dialog id="man" aria-labelledby="mt"><form class="dl" id="fman"><button type="button" class="fecha" data-f>Fechar</button><h2 id="mt">Incluir um livro</h2>
+<div><label for="mtit">Título</label><input id="mtit" required maxlength="300"></div><div><label for="maut">Autor</label><input id="maut" maxlength="300"></div><button class="p">Incluir</button><p class="nota" id="mmsg" role="status"></p></form></dialog>
+
+<dialog id="cop" aria-labelledby="ct"><div class="dl"><button class="fecha" data-f>Fechar</button><h2 id="ct">Cópia de segurança</h2>
+<p style="margin:0">Seus livros, opiniões e fotos ficam só neste aparelho. Guarde uma cópia no app Arquivos ou no iCloud Drive para não perder tudo se apagar o app ou trocar de celular.</p>
+<div class="linha"><button class="p" id="faz">Preparar cópia</button><button id="volta">Restaurar uma cópia</button></div><input id="arqc" type="file" accept=".json,application/json" hidden><p class="nota" id="copmsg" role="status"></p></div></dialog>
+
+<script type="text/plain" id="favorito">
+(async()=>{
+const H=location.hostname;
+if(!/^(ler|read|leer|lesen|lire|leggi)\.amazon\./.test(H)){alert('Abra ler.amazon.com.br no Safari, entre na sua conta e toque no favorito de novo.');return}
+if(document.getElementById('catk'))return;
+const K='catalogo-kindle',DIA=864e5;let mem={};try{mem=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+mem.p=mem.p||{};
+const salva=()=>{try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);e.style.cssText=c;if(x)e.textContent=x;return e};
+const bt='display:block;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:8px;font:700 17px system-ui;';
+const box=el('div','position:fixed;inset:0;z-index:2147483647;background:#fff;color:#1f1a22;padding:70px 24px 24px;font:17px/1.45 system-ui;overflow:auto');box.id='catk';
+const h=el('div','font:700 26px Georgia,serif;margin-bottom:12px','Catálogo'),msg=el('div','min-height:80px','Buscando sua biblioteca…');
+const cop=el('button',bt+'background:#1f1a22;color:#fff','Copiar meus livros'),par=el('button',bt+'background:#f4eff2;color:#1f1a22','Parar e usar o que já veio'),fe=el('button',bt+'background:#fff;color:#b3123f','Fechar');
+cop.style.display='none';box.append(h,msg,cop,par,fe);document.body.append(box);
+let parar=false,saida='';
+par.onclick=()=>{parar=true;par.textContent='Parando…'};fe.onclick=()=>{parar=true;box.remove()};
+const esp=ms=>new Promise(r=>setTimeout(r,ms));
+const pega=async(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok){const e=Error('HTTP '+r.status);e.s=r.status;throw e}return await r.text()}finally{clearTimeout(t)}};
+const cab={};const js=async u=>{const t=await pega(u,{credentials:'include',headers:cab});let d;try{d=JSON.parse(t)}catch(e){const x=Error('login');x.login=1;throw x}return typeof d.body==='string'?JSON.parse(d.body):d.body||d};
+const lista=async(ordem,todas)=>{const r=[],vistos=new Set();let tk='';do{const d=await js('/kindle-library/search?query=&libraryType=BOOKS&sortType='+ordem+'&querySize=50'+(tk?'&paginationToken='+encodeURIComponent(tk):''));if(!Array.isArray(d.itemsList))throw Error('formato');r.push(...d.itemsList);tk=d.paginationToken;if(todas)msg.textContent=r.length+' livros encontrados…';if(vistos.has(tk))break;vistos.add(tk)}while(tk&&todas&&!parar);return{r,fim:!tk}};
+const meta=async u=>{const le=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))};
+ try{return le(await pega(u))}catch(e){return await new Promise((ok,no)=>{const s=document.createElement('script'),v=window.loadMetadata,f=()=>{window.loadMetadata=v;s.remove()};const t=setTimeout(()=>{f();no(e)},12000);window.loadMetadata=d=>{clearTimeout(t);f();ok(d)};s.onerror=()=>{clearTimeout(t);f();no(e)};s.src=u;document.head.append(s)})}};
+const roda=async()=>{
+ parar=false;par.style.display='';par.textContent='Parar e usar o que já veio';cop.style.display='none';
+ let avisos=[];
+ try{
+  const L=await lista('acquisition_desc',true);const vis=new Set();
+  const livros=L.r.filter(b=>b&&b.asin&&b.resourceType!=='EBOOK_SAMPLE'&&!vis.has(b.asin)&&vis.add(b.asin));
+  if(!livros.length){msg.textContent='A Amazon não devolveu nenhum livro neste endereço. Se sua conta é de outra loja, tente read.amazon.com ou ler.amazon.com.br.';par.style.display='none';return}
+  let rec=[];try{rec=(await lista('recency',false)).r.slice(0,20).map(b=>b.asin)}catch(e){}
+  const agora=Date.now(),fila=livros.map(b=>b.asin).filter(a=>{const m=mem.p[a];return !m||rec.includes(a)||(m.pc<90&&agora-m.v>7*DIA)}).sort((a,b)=>(rec.includes(b)?1:0)-(rec.includes(a)?1:0));
+  if(fila.length){
+   const q=performance.getEntriesByType('resource').map(e=>e.name).find(n=>n.includes('getDeviceToken?'));
+   const sid=(document.cookie.match(/(?:^|; )session-id=([^;]+)/)||[])[1];if(sid)cab['x-amzn-sessionid']=sid;
+   try{const d=await js(q||'/service/web/register/getDeviceToken?serialNumber=A2CTZ977SKFQZY&deviceType=A2CTZ977SKFQZY');if(d.deviceSessionToken)cab['x-adp-session-token']=d.deviceSessionToken}catch(e){}
+   let feitos=0,falhas=0,seg=0,i=0;
+   const obreiro=async()=>{while(i<fila.length&&!parar&&seg<6){const a=fila[i++];
+    try{const d=await js('/service/mobile/reader/startReading?asin='+encodeURIComponent(a)+'&clientVersion=2000010');
+     const u=d.lastPageReadData,o=mem.p[a]||{},n={v:Date.now(),pc:0};
+     if(!u&&!d.metadataUrl)throw Error('formato');
+     if(u&&u.position>0){n.pos=u.position;n.d=u.syncTime||null;n.fim=o.fim;n.ini=o.ini;
+      if(!n.fim&&d.metadataUrl){try{const m=await meta(d.metadataUrl);n.fim=m.endPosition;n.ini=m.startPosition||0}catch(e){}}
+      if(n.fim)n.pc=Math.min(100,(n.ini+n.pos)/n.fim*100);else n.v=0}else n.pos=0;
+     mem.p[a]=n;seg=0}catch(e){falhas++;seg++}
+    feitos++;msg.textContent=livros.length+' livros. Vendo o progresso: '+feitos+' de '+fila.length+'…';if(feitos%10===0)salva();await esp(350)}};
+   await Promise.all([obreiro(),obreiro()]);salva();
+   if(falhas)avisos.push('A Amazon não informou o progresso de '+(falhas+(seg>=6?fila.length-feitos:0))+' livros.')
+  }
+  saida=JSON.stringify({catalogoKindle:1,completo:L.fim&&!parar,livros:livros.map(b=>{const m=mem.p[b.asin]||{};return{a:b.asin,t:b.title,u:b.authors,pos:m.pos,ini:m.ini,fim:m.fim,d:m.d,c:b.productUrl}})});
+  msg.textContent='Pronto: '+livros.length+' livros. '+avisos.join(' ')+' Toque em copiar e volte ao catálogo.';cop.style.display='block';cop.textContent='Copiar meus livros';
+ }catch(e){msg.textContent=e.login||e.s===401||e.s===403?'A Amazon pediu para você entrar na conta. Entre neste site e toque no favorito de novo.':'Não consegui ler a biblioteca ('+e.message+'). Recarregue a página e tente de novo.'}
+ par.style.display='none'};
+cop.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(saida)}catch(e){const t=document.createElement('textarea');t.value=saida;box.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+ cop.textContent=ok?'Copiado. Volte ao catálogo e cole':'Não copiou. Toque de novo'};
+roda();
+})();
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),EST={n:'Não lido',l:'Lendo',s:'Lido'};
+let pronto=false,aba='',atual=null;
+const S={biblioteca:null,notas:null,manuais:null};
+let livros=[],notas={};const pend={}; // notas com gravação em andamento: vale a versão da tela, não a do disco
+
+// armazenamento no aparelho (IndexedDB): documentos em "docs", fotos em "fotos"
+const idb=new Promise((ok,no)=>{const q=indexedDB.open('catalogo-kindle',1);q.onupgradeneeded=()=>{q.result.createObjectStore('docs');q.result.createObjectStore('fotos')};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=async(loja,modo,f)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction(loja,modo),q=f(t.objectStore(loja));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error||Error('gravação interrompida'))})};
+const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const carrega=async()=>{const d=await idb;await new Promise((ok,no)=>{const m={biblioteca:[],notas:[],manuais:[]},t=d.transaction('docs'),q=t.objectStore('docs').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;const[col,id]=c.key.split('/'),v=c.value;m[col]?.push({id,data:()=>v});c.continue()};t.oncomplete=()=>{Object.assign(S,m);ok()};t.onerror=()=>no(t.error)})};
+const mudou=async()=>{await carrega();junta();pinta();if(atual&&document.activeElement!==$('opiniao')&&achar(atual))detalhe()};
+const db={set:async(k,v)=>{await tx('docs','readwrite',s=>s.put(v,k));await mudou()},del:async k=>{await tx('docs','readwrite',s=>s.delete(k));await mudou()}};
+const urls={};
+const fotos={guarda:async b=>{const id=novoId(),buf=await b.arrayBuffer();await tx('fotos','readwrite',s=>s.put({buf,tipo:b.type},id));return id},
+  apaga:async id=>{await tx('fotos','readwrite',s=>s.delete(id));if(urls[id]){URL.revokeObjectURL(await urls[id]);delete urls[id]}},
+  url:id=>urls[id]??=tx('fotos','readonly',s=>s.get(id)).then(f=>f?URL.createObjectURL(new Blob([f.buf],{type:f.tipo})):'')};
+const poe=(img,id)=>fotos.url(id).then(u=>{if(u)img.src=u}).catch(()=>{});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const aviso=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
+const erro=e=>e?.name==='QuotaExceededError'?'O espaço do aparelho acabou. Apague algumas fotos.':'Não foi possível salvar. Tente de novo.';
+const autores=u=>[...new Set(String((Array.isArray(u)?u[0]:u)||'').split(':').map(s=>s.trim()).filter(Boolean))].map(s=>{const p=s.split(',').map(x=>x.trim());return p.length===2?p[1]+' '+p[0]:s}).join(', ');
+const pct=b=>b.pos>0&&b.fim>0?Math.min(100,Math.round(((b.ini||0)+b.pos)/b.fim*100)):null;
+const autoEst=b=>{if(b.lido)return's';const p=pct(b);if(p>=90)return's';return b.pos>0&&b.pos!==b.ini?'l':'n'};
+const est=b=>notas[b.id]?.status||autoEst(b);
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+function capa(b,box){
+  const n=notas[b.id]||{},src=n.capa||b.c,e=est(b),p=e==='s'?100:e==='l'?Math.max(12,pct(b)??35):0;
+  const f=()=>{if(src){const i=el('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>{const t=el('span','tit'+(i.classList.contains('cinza')?' cinza':''),b.t);t.style.clipPath=i.style.clipPath;i.replaceWith(t)};if(n.capa)poe(i,n.capa);else i.src=src;return i}return el('span','tit',b.t)};
+  const g=f();g.classList.add('cinza');box.replaceChildren(g);
+  if(p){const c=f();c.style.clipPath=`inset(${100-p}% 0 0 0)`;c.setAttribute('aria-hidden','true');box.append(c)}
+}
+function junta(){
+  const it=[];(S.biblioteca||[]).forEach(d=>it.push(...(d.data().livros||[])));
+  const k=it.map((b,i)=>({...b,id:b.a,o:b.o??i}));
+  const m=(S.manuais||[]).map(d=>({...d.data(),id:d.id,manual:true,o:-1}));
+  m.sort((a,b)=>b.em-a.em);livros=[...m,...k];
+  const tela=notas;notas={};(S.notas||[]).forEach(d=>notas[d.id]=d.data());for(const k in pend)if(pend[k]>0)notas[k]=tela[k];
+}
+function pinta(){
+  if(!pronto)return;
+  const c={n:0,l:0,s:0};livros.forEach(b=>c[est(b)]++);
+  $('abas').replaceChildren(...[['','Todos',livros.length],['n','Não lidos',c.n],['l','Lendo',c.l],['s','Lidos',c.s]].map(([v,t,q])=>{const b=el('button','',`${t} ${q}`);b.setAttribute('aria-pressed',aba===v);b.onclick=()=>{aba=v;pinta()};return b}));
+  const tem=livros.length>0;$('vazio').hidden=tem;$('filtros').hidden=$('mao2').hidden=!tem;
+  const em=Math.max(0,...(S.biblioteca||[]).map(d=>d.data().em||0));
+  $('quando').textContent=em?'Atualizado do Kindle em '+new Date(em).toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'Ainda não conectado ao Kindle';
+  const q=norm($('busca').value),o=$('ordem').value,cmp=(x,y)=>norm(x).localeCompare(norm(y));
+  const v=livros.filter(b=>(!aba||est(b)===aba)&&(!q||norm(b.t+' '+b.u).includes(q)));
+  if(o==='t')v.sort((a,b)=>cmp(a.t,b.t));if(o==='a')v.sort((a,b)=>cmp(a.u,b.u));if(o==='e')v.sort((a,b)=>(notas[b.id]?.estrelas||0)-(notas[a.id]?.estrelas||0));
+  $('nada').hidden=!tem||v.length>0;
+  $('grade').replaceChildren(...v.map(b=>{const x=el('button','livro'),k=el('span','capa'),e=est(b),p=pct(b);capa(b,k);x.append(k,el('b','',b.t),el('small','',b.u),el('span','est',EST[e]+(e==='l'&&p?` ${p}%`:'')));x.onclick=()=>abre(b.id);return x}));
+}
+// gravação: uma por vez em cada documento
+const filas={};
+function grava(id,campos){
+  const v=notas[id]={...notas[id],...campos};pend[id]=(pend[id]||0)+1;
+  return filas[id]=(filas[id]||Promise.resolve()).catch(()=>{}).then(()=>tx('docs','readwrite',s=>s.put(v,'notas/'+id))).finally(()=>pend[id]--).then(mudou);
+}
+async function muda(id,campos){const antes=notas[id];const p=grava(id,campos);detalhe();pinta();try{await p}catch(e){notas[id]=antes;aviso(erro(e));detalhe();pinta()}}
+
+let tOp;
+// botões criados uma única vez: redesenhar durante o toque perderia o clique
+$('dest').append(...Object.entries(EST).map(([k,t])=>{const x=el('button','',t);x.dataset.k=k;x.onclick=()=>muda(atual,{status:k});return x}));
+$('dstar').append(...[1,2,3,4,5].map(i=>{const x=el('button','','★');x.setAttribute('aria-label',i+(i>1?' estrelas':' estrela'));x.onclick=()=>muda(atual,{estrelas:notas[atual]?.estrelas===i?0:i});return x}));
+const achar=id=>livros.find(b=>b.id===id);
+function abre(id){atual=id;const b=achar(id);$('opiniao').value=notas[id]?.opiniao||'';$('salvo').textContent=$('fmsg').textContent='';delete $('excluir').dataset.ok;$('excluir').textContent='Excluir este livro';$('excluir').hidden=!b.manual;detalhe();$('det').showModal();$('det').scrollTop=0}
+function detalhe(){
+  const b=achar(atual);if(!b)return;const n=notas[atual]||{},e=est(b),p=pct(b);
+  capa(b,$('dcapa'));$('dt').textContent=b.t;$('da').textContent=b.u;
+  $('dp').textContent=[p!=null?p+'% no Kindle':b.manual?'Incluído à mão':b.pos===undefined?'Progresso ainda não informado':'',b.d?'última leitura em '+new Date(b.d).toLocaleDateString('pt-BR'):'',b.fora?'fora da biblioteca atual':''].filter(Boolean).join(', ');
+  [...$('dest').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===e));
+  $('auto').hidden=!n.status||b.manual;
+  [...$('dstar').children].forEach((x,i)=>{x.className=i<(n.estrelas||0)?'on':'';x.setAttribute('aria-pressed',i+1===n.estrelas)});
+  const chave=JSON.stringify([atual,n.fotos,n.capa]);if($('fotos').dataset.k===chave)return;$('fotos').dataset.k=chave;
+  $('fotos').replaceChildren(...(n.fotos||[]).map(f=>{const g=el('figure'),i=el('img'),d=el('div'),c=el('button','link',n.capa===f?'É a capa':'Usar de capa'),r=el('button','link','Apagar');poe(i,f);i.alt='Foto do livro';i.loading='lazy';
+    c.onclick=()=>muda(atual,{capa:n.capa===f?null:f});
+    r.onclick=async()=>{if(!r.dataset.ok){r.dataset.ok=1;r.textContent='Apagar mesmo?';return}const id=atual;await muda(id,{fotos:(notas[id].fotos||[]).filter(x=>x!==f),capa:notas[id].capa===f?null:notas[id].capa||null});if(!(notas[id]?.fotos||[]).includes(f))fotos.apaga(f).catch(()=>{})};
+    d.append(c,r);g.append(i,d);return g}));
+}
+const salvaOp=()=>{clearTimeout(tOp);tOp=null;const id=atual,v=$('opiniao').value;if(!id||v===(notas[id]?.opiniao||''))return;$('salvo').textContent='Salvando…';grava(id,{opiniao:v}).then(()=>{if(atual===id&&!tOp)$('salvo').textContent='Salvo'},e=>{notas[id]={...notas[id],opiniao:null};$('salvo').textContent=erro(e);if(atual!==id)aviso(erro(e))})};
+$('opiniao').oninput=()=>{clearTimeout(tOp);$('salvo').textContent='';tOp=setTimeout(salvaOp,800)};
+$('opiniao').onblur=salvaOp;addEventListener('pagehide',salvaOp);document.addEventListener('visibilitychange',()=>document.hidden&&salvaOp());
+$('det').addEventListener('close',()=>{salvaOp();atual=null;pinta()});
+$('auto').onclick=()=>muda(atual,{status:null});
+$('excluir').onclick=async()=>{const x=$('excluir');if(!x.dataset.ok){x.dataset.ok=1;x.textContent='Toque de novo para excluir com opinião e fotos';return}
+  const id=atual,f=notas[id]?.fotos||[];clearTimeout(tOp);tOp=null;try{await filas[id]?.catch(()=>{});await db.del('manuais/'+id);await db.del('notas/'+id);$('opiniao').value=notas[id]?.opiniao||'';$('det').close();f.forEach(a=>fotos.apaga(a).catch(()=>{}))}catch(e){aviso(erro(e))}};
+$('addfoto').onclick=()=>$('arq').click();
+async function reduz(file){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+$('arq').onchange=async()=>{const id=atual,fs=[...$('arq').files];$('arq').value='';let n=0,ruim=0,er;$('addfoto').disabled=true;
+  for(const f of fs){$('fmsg').textContent=`Enviando foto ${++n} de ${fs.length}…`;try{const r=await fotos.guarda(await reduz(f));await grava(id,{fotos:[...(notas[id]?.fotos||[]),r]});if(atual===id)detalhe()}catch(e){ruim++;er=e}}
+  $('addfoto').disabled=false;$('fmsg').textContent=ruim?`${ruim} ${ruim>1?'fotos não foram enviadas':'foto não foi enviada'}. ${er?.name==='QuotaExceededError'?erro(er):'Tente outro arquivo de imagem.'}`:''};
+
+// importação
+async function importa(txt){
+  let d;try{d=JSON.parse(txt.trim())}catch{}
+  if(d?.catalogoKindle!==1||!Array.isArray(d.livros)||!d.livros.length){$('kmsg').textContent='Isso não é a lista do Kindle. Toque em “Copiar meus livros” no Safari e cole aqui.';return}
+  if(!pronto){$('kmsg').textContent='O catálogo ainda está abrindo. Cole de novo em instantes.';return}
+  $('kmsg').textContent='Guardando…';$('colar').disabled=true;
+  try{
+    const antes=new Map();S.biblioteca.forEach(x=>x.data().livros.forEach(b=>antes.set(b.a,b)));
+    const ok=d.livros.filter(b=>/^[A-Za-z0-9_-]{3,60}$/.test(b?.a||'')&&b.t),ids=new Set(ok.map(b=>b.a));
+    const novos=ok.filter(b=>!antes.has(b.a)).length;
+    const lim=v=>Number.isFinite(v)?v:undefined;
+    const todos=ok.map(b=>{const v=antes.get(b.a)||{},n={a:b.a,t:String(b.t).slice(0,400),u:autores(b.u).slice(0,300)};
+      const tem=Number.isFinite(b.pos);for(const k of['pos','ini','fim']){const x=lim(tem?b[k]:v[k]);if(x!==undefined)n[k]=x}
+      const dt=tem?b.d:v.d;if(dt&&!isNaN(new Date(dt)))n.d=dt;const cp=/^https:\/\/[a-z0-9.-]+\.(media-amazon|ssl-images-amazon)\.com\//.test(b.c||'')?b.c.replace(/\._[A-Z]{2}\d+_\./,'._SY400_.'):v.c;if(cp)n.c=cp;if(v.lido||autoEst(n)==='s')n.lido=true;return n});
+    antes.forEach((b,a)=>{if(!ids.has(a))todos.push(d.completo?{...b,fora:true}:b)});
+    todos.forEach((b,i)=>b.o=i);
+    await db.set('biblioteca/p0',{em:Date.now(),livros:todos});
+    $('kmsg').textContent=`Pronto: ${ok.length} livros, ${novos} ${novos===1?'novo':'novos'}.`;
+  }catch(e){$('kmsg').textContent=erro(e)}finally{$('colar').disabled=false;$('colar').value=''}
+}
+$('colar').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text');if(t){e.preventDefault();importa(t)}});
+$('colar').oninput=()=>{const v=$('colar').value;if(v.length>20)importa(v)};
+$('bcolar').onclick=async()=>{try{importa(await navigator.clipboard.readText())}catch{$('kmsg').textContent='O iPhone não liberou a colagem. Use o campo abaixo.'}};
+$('copiar').onclick=async()=>{const c='javascript:'+encodeURIComponent($('favorito').textContent.trim());try{await navigator.clipboard.writeText(c);$('cmsg').textContent='Código copiado.'}catch{let t=$('codigo');if(!t){t=el('textarea');t.id='codigo';t.readOnly=true;$('cmsg').after(t)}t.value=c;t.select();$('cmsg').textContent='Segure o texto abaixo, selecione tudo e copie.'}};
+
+$('atualizar').onclick=$('comecar').onclick=()=>{$('kmsg').textContent='';$('prim').style.order=S.biblioteca?.length?0:-1;$('kin').showModal()};
+$('mao1').onclick=$('mao2').onclick=()=>{$('mmsg').textContent='';$('man').showModal()};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('fman').onsubmit=async e=>{e.preventDefault();const t=$('mtit').value.trim();if(!t)return;if(!pronto){$('mmsg').textContent='O catálogo ainda está abrindo.';return}
+  try{await db.set('manuais/m'+novoId(),{t,u:$('maut').value.trim(),em:Date.now()});$('fman').reset();$('man').close()}catch(x){$('mmsg').textContent=erro(x)}};
+$('busca').oninput=pinta;$('ordem').onchange=pinta;
+
+// cópia de segurança
+const b64=buf=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=()=>no(f.error);f.readAsDataURL(new Blob([buf]))});
+let copia=null;
+$('abrecopia').onclick=()=>{copia=null;$('faz').textContent='Preparar cópia';const u=+localStorage.getItem('copia-em');$('copmsg').textContent=u?'Última cópia: '+new Date(u).toLocaleDateString('pt-BR'):'Você ainda não fez nenhuma cópia.';$('cop').showModal()};
+$('faz').onclick=async()=>{
+  if(!copia){$('faz').disabled=true;$('copmsg').textContent='Juntando seus dados…';try{
+    const docs={};for(const c in S)S[c].forEach(d=>docs[c+'/'+d.id]=d.data());
+    const usadas=S.notas.flatMap(d=>d.data().fotos||[]),partes=['{"copiaCatalogo":1,"docs":',JSON.stringify(docs),',"fotos":{'];let i=0;
+    for(const id of usadas){const f=await tx('fotos','readonly',s=>s.get(id));if(f)partes.push((i++?',':'')+JSON.stringify(id)+':'+JSON.stringify({tipo:f.tipo,b:await b64(f.buf)}))}
+    partes.push('}}');const h=new Date(),n=`meus-livros-${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}.json`;
+    copia=new File(partes,n,{type:'application/json'});$('faz').textContent='Salvar cópia';$('copmsg').textContent='Cópia pronta. Toque em Salvar cópia e escolha Salvar em Arquivos.'}catch(e){$('copmsg').textContent='Não consegui preparar a cópia. Tente de novo.'}$('faz').disabled=false;return}
+  try{if(navigator.canShare?.({files:[copia]}))await navigator.share({files:[copia]});else{const a=el('a');a.href=URL.createObjectURL(copia);a.download=copia.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+    localStorage.setItem('copia-em',Date.now());$('copmsg').textContent='Cópia enviada. Confira se ela apareceu no lugar escolhido.'}catch(e){if(e.name!=='AbortError')$('copmsg').textContent='Não consegui salvar a cópia. Tente de novo.'}};
+$('volta').onclick=()=>$('arqc').click();
+$('arqc').onchange=async()=>{const f=$('arqc').files[0];$('arqc').value='';if(!f)return;$('copmsg').textContent='Restaurando…';let d;
+  try{d=JSON.parse(await f.text())}catch{}
+  if(d?.copiaCatalogo!==1||!d.docs){$('copmsg').textContent='Este arquivo não é uma cópia do catálogo.';return}
+  try{const fs=Object.entries(d.fotos||{}).map(([id,x])=>[id,{tipo:x.tipo,buf:Uint8Array.from(atob(x.b),c=>c.charCodeAt(0)).buffer}]),ds=Object.entries(d.docs).filter(([k])=>/^(biblioteca|notas|manuais)\/[\w-]+$/.test(k));
+    const bd=await idb;await new Promise((ok,no)=>{const t=bd.transaction(['docs','fotos'],'readwrite');fs.forEach(([k,v])=>t.objectStore('fotos').put(v,k));ds.forEach(([k,v])=>t.objectStore('docs').put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
+    await mudou();$('copmsg').textContent=`Cópia restaurada: ${livros.length} livros.`}catch(e){$('copmsg').textContent=erro(e)}};
+
+$('instala').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+carrega().then(()=>{pronto=true;junta();pinta()},()=>{$('quando').textContent='';aviso('Não consegui abrir os dados deste aparelho. Saia da navegação privada e abra de novo.')});
+}
+</script>
+</body></html>
