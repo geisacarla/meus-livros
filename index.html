@@ -96,7 +96,7 @@ dialog::backdrop{background:#000a}
 <h2 id="kt">Atualizar do Kindle</h2>
 <section><h3>Sempre que quiser atualizar</h3><ol>
 <li>No Safari, abra <b>ler.amazon.com.br</b> e entre na sua conta. Se seus livros são da loja americana, use <b>read.amazon.com</b>.</li>
-<li>Toque na barra de endereço, digite <b>Catálogo</b> e escolha o favorito com esse nome.</li>
+<li>Na mesma aba, abra a lista de <b>Favoritos</b> do Safari e toque em <b>Catálogo</b>. Não abra pela barra de endereço nem em aba privada: o Safari pode bloquear.</li>
 <li>Espere a contagem terminar e toque em <b>Copiar meus livros</b>.</li>
 <li>Volte a este app e toque em <b>Colar lista do Kindle</b>.</li></ol></section>
 <div><button class="p" id="bcolar" style="width:100%">Colar lista do Kindle</button><p class="nota"><label for="colar">Se o botão não funcionar, segure o dedo aqui e toque em Colar:</label></p><textarea id="colar"></textarea><p class="nota" id="kmsg" role="status"></p></div>
@@ -105,7 +105,13 @@ dialog::backdrop{background:#000a}
 <li>No Safari, abra qualquer página, toque em Compartilhar e em <b>Adicionar aos Favoritos</b>. Dê o nome <b>Catálogo</b> e salve.</li>
 <li>Abra a lista de Favoritos do Safari, toque em Editar e escolha <b>Catálogo</b>.</li>
 <li>Apague o endereço, cole o código no lugar e salve.</li></ol>
-<p class="nota">O código só roda quando você toca nele. Ele lê títulos, autores, endereços das capas e a última página lida. Sua senha não passa por aqui.</p></section></div></dialog>
+<p class="nota">O código só roda quando você toca nele. Ele lê títulos, autores, endereços das capas e a última página lida. Sua senha não passa por aqui.</p></section>
+<section><h3>Se o Safari disser “Não é possível executar o script”</h3><p style="margin:0 0 12px">Use o app Atalhos, da Apple, no lugar do favorito. Também se cria uma vez só:</p><ol>
+<li><button id="copiaratalho">Copiar o código do atalho</button><p class="nota" id="amsg" role="status"></p></li>
+<li>Em Ajustes, abra Apps, Atalhos, Avançado e ligue <b>Permitir Execução de Scripts</b>.</li>
+<li>No app Atalhos, crie um atalho e adicione a ação <b>Executar JavaScript na Página Web</b>. Apague o texto de exemplo e cole o código.</li>
+<li>Nos detalhes do atalho, ligue <b>Mostrar na Folha de Compartilhamento</b>. Dê o nome <b>Catálogo</b> e salve.</li>
+<li>No Safari, com sua biblioteca do Kindle aberta, toque em Compartilhar e em <b>Catálogo</b>. Se ele pedir acesso à página, permita.</li></ol></section></div></dialog>
 
 <dialog id="man" aria-labelledby="mt"><form class="dl" id="fman"><button type="button" class="fecha" data-f>Fechar</button><h2 id="mt">Incluir um livro</h2>
 <div><label for="mtit">Título</label><input id="mtit" required maxlength="300"></div><div><label for="maut">Autor</label><input id="maut" maxlength="300"></div><button class="p">Incluir</button><p class="nota" id="mmsg" role="status"></p></form></dialog>
@@ -288,7 +294,10 @@ async function importa(txt){
 $('colar').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text');if(t){e.preventDefault();importa(t)}});
 $('colar').oninput=()=>{const v=$('colar').value;if(v.length>20)importa(v)};
 $('bcolar').onclick=async()=>{try{importa(await navigator.clipboard.readText())}catch{$('kmsg').textContent='O iPhone não liberou a colagem. Use o campo abaixo.'}};
-$('copiar').onclick=async()=>{const c='javascript:'+encodeURIComponent($('favorito').textContent.trim());try{await navigator.clipboard.writeText(c);$('cmsg').textContent='Código copiado.'}catch{let t=$('codigo');if(!t){t=el('textarea');t.id='codigo';t.readOnly=true;$('cmsg').after(t)}t.value=c;t.select();$('cmsg').textContent='Segure o texto abaixo, selecione tudo e copie.'}};
+const copiaCodigo=async(c,m)=>{try{await navigator.clipboard.writeText(c);m.textContent='Código copiado.'}catch{let t=m.nextElementSibling;if(!t){t=el('textarea');t.readOnly=true;t.setAttribute('aria-label','Código');m.after(t)}t.value=c;t.select();m.textContent='Segure o texto abaixo, selecione tudo e copie.'}};
+const codigo=()=>$('favorito').textContent.trim();
+$('copiar').onclick=()=>copiaCodigo('javascript:'+encodeURIComponent(codigo()),$('cmsg'));
+$('copiaratalho').onclick=()=>copiaCodigo(codigo()+"\ncompletion('ok');",$('amsg')); // o Atalhos exige completion(); o painel segue na página
 
 $('atualizar').onclick=$('comecar').onclick=()=>{$('kmsg').textContent='';$('prim').style.order=S.biblioteca?.length?0:-1;$('kin').showModal()};
 $('mao1').onclick=$('mao2').onclick=()=>{$('mmsg').textContent='';$('man').showModal()};
