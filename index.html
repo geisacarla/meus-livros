@@ -68,9 +68,13 @@ dialog::backdrop{background:#000a}
 #instala{background:var(--ink);color:var(--bg);padding:14px 18px;text-align:center}
 #aviso{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:12px 16px;text-align:center}
 #colar{min-height:76px}
+.mac .ios,body:not(.mac) .so-mac{display:none!important}
+#arrasta{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:grab}
+.solta{outline:3px dashed var(--hot);outline-offset:-10px}
+@media(min-width:760px){dialog{height:fit-content;max-height:90vh;margin:auto;border-radius:14px}.dl{padding:18px 32px 36px}.cab{grid-template-columns:170px minmax(0,1fr)}.cab h2{font-size:32px}.livro:hover b{text-decoration:underline}}
 </style></head><body>
 <div id="aviso" role="status" hidden></div>
-<div id="instala" hidden>Antes de começar: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>. Depois use sempre pelo ícone, porque é nele que seus dados ficam guardados.</div>
+<div id="instala" hidden><span class="ios">Antes de começar: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>. Depois use sempre pelo ícone, porque é nele que seus dados ficam guardados.</span><span class="so-mac">Para usar como app: no Safari, abra o menu <b>Arquivo</b> e escolha <b>Adicionar ao Dock</b>. No Chrome, use o botão de instalar na barra de endereço. Depois use sempre o mesmo ícone, porque é nele que seus dados ficam guardados. <button class="link" id="entendi" style="color:inherit">Entendi</button></span></div>
 <header><div class="in"><div class="top"><h1>Meus livros</h1><button class="p" id="atualizar">Atualizar do Kindle</button></div>
 <p id="quando">Abrindo sua estante…</p><nav id="abas" aria-label="Estado de leitura"></nav></div></header>
 <main><div class="in">
@@ -89,24 +93,34 @@ dialog::backdrop{background:#000a}
 <section><h3>Estado</h3><div class="seg" id="dest"></div><button class="link" id="auto">Voltar a seguir o Kindle</button></section>
 <section><h3>Minha nota</h3><div class="est5" id="dstar"></div></section>
 <section><h3><label for="opiniao">Minha opinião</label></h3><textarea id="opiniao" maxlength="50000" placeholder="O que ficou deste livro?"></textarea><p class="nota" id="salvo" role="status"></p></section>
-<section><h3>Fotos</h3><div id="fotos"></div><button id="addfoto">Adicionar fotos</button><input id="arq" type="file" accept="image/*" multiple hidden><p class="nota" id="fmsg" role="status"></p></section>
+<section><h3>Fotos</h3><div id="fotos"></div><button id="addfoto">Adicionar fotos</button> <span class="nota so-mac">ou arraste para cá</span><input id="arq" type="file" accept="image/*" multiple hidden><p class="nota" id="fmsg" role="status"></p></section>
 <button class="link" id="excluir" hidden>Excluir este livro</button></div></dialog>
 
 <dialog id="kin" aria-labelledby="kt"><div class="dl"><button class="fecha" data-f>Fechar</button>
 <h2 id="kt">Atualizar do Kindle</h2>
-<section><h3>Sempre que quiser atualizar</h3><ol>
+<section class="ios"><h3>Sempre que quiser atualizar</h3><ol>
 <li>No Safari, abra <b>ler.amazon.com.br</b> e entre na sua conta. Se seus livros são da loja americana, use <b>read.amazon.com</b>.</li>
 <li>Na mesma aba, abra a lista de <b>Favoritos</b> do Safari e toque em <b>Catálogo</b>. Não abra pela barra de endereço nem em aba privada: o Safari pode bloquear.</li>
 <li>Espere a contagem terminar e toque em <b>Copiar meus livros</b>.</li>
 <li>Volte a este app e toque em <b>Colar lista do Kindle</b>.</li></ol></section>
-<div><button class="p" id="bcolar" style="width:100%">Colar lista do Kindle</button><p class="nota"><label for="colar">Se o botão não funcionar, segure o dedo aqui e toque em Colar:</label></p><textarea id="colar"></textarea><p class="nota" id="kmsg" role="status"></p></div>
-<section id="prim"><h3>Só na primeira vez: criar o favorito</h3><ol>
+<section class="so-mac"><h3>Sempre que quiser atualizar</h3><ol>
+<li>No navegador, abra <a href="https://ler.amazon.com.br/" target="_blank" rel="noopener">ler.amazon.com.br</a> e entre na sua conta. Se seus livros são da loja americana, use <a href="https://read.amazon.com/" target="_blank" rel="noopener">read.amazon.com</a>.</li>
+<li>Clique em <b>Catálogo</b> na barra de favoritos. Se o Safari perguntar, permita.</li>
+<li>Espere a contagem terminar e clique em <b>Copiar meus livros</b>.</li>
+<li>Volte a este app e clique em <b>Colar lista do Kindle</b>.</li></ol></section>
+<div><button class="p" id="bcolar" style="width:100%">Colar lista do Kindle</button><p class="nota"><label for="colar">Se o botão não funcionar, <span class="ios">segure o dedo aqui e toque em Colar</span><span class="so-mac">clique aqui e aperte ⌘V</span>:</label></p><textarea id="colar"></textarea><p class="nota" id="kmsg" role="status"></p></div>
+<section class="so-mac prim"><h3>Só na primeira vez: criar o favorito</h3><ol>
+<li>Abra este endereço numa janela normal do navegador, não no app do Dock, e mostre a barra de favoritos: <b>⇧⌘B</b> no Safari e no Chrome.</li>
+<li>Arraste este botão até a barra: <a id="arrasta" href="#">Catálogo</a><p class="nota" id="arrmsg" role="status"></p></li>
+<li><b>Só no Safari:</b> em Ajustes, Avançado, ligue <b>Mostrar recursos para desenvolvedores web</b>. Na aba Desenvolvedor, ligue a opção que permite <b>JavaScript no campo de Busca Inteligente</b>.</li></ol>
+<p class="nota">O código só roda quando você clica nele. Ele lê títulos, autores, endereços das capas e a última página lida. Sua senha não passa por aqui.</p></section>
+<section class="ios prim" id="prim"><h3>Só na primeira vez: criar o favorito</h3><ol>
 <li><button class="p" id="copiar">Copiar o código do favorito</button><p class="nota" id="cmsg" role="status"></p></li>
 <li>No Safari, abra qualquer página, toque em Compartilhar e em <b>Adicionar aos Favoritos</b>. Dê o nome <b>Catálogo</b> e salve.</li>
 <li>Abra a lista de Favoritos do Safari, toque em Editar e escolha <b>Catálogo</b>.</li>
 <li>Apague o endereço, cole o código no lugar e salve.</li></ol>
 <p class="nota">O código só roda quando você toca nele. Ele lê títulos, autores, endereços das capas e a última página lida. Sua senha não passa por aqui.</p></section>
-<section><h3>Se o Safari disser “Não é possível executar o script”</h3><p style="margin:0 0 12px">Use o app Atalhos, da Apple, no lugar do favorito. Também se cria uma vez só:</p><ol>
+<section class="ios"><h3>Se o Safari disser “Não é possível executar o script”</h3><p style="margin:0 0 12px">Use o app Atalhos, da Apple, no lugar do favorito. Também se cria uma vez só:</p><ol>
 <li><button id="copiaratalho">Copiar o código do atalho</button><p class="nota" id="amsg" role="status"></p></li>
 <li>Em Ajustes, abra Apps, Atalhos, Avançado e ligue <b>Permitir Execução de Scripts</b>.</li>
 <li>No app Atalhos, crie um atalho e adicione a ação <b>Executar JavaScript na Página Web</b>. Apague o texto de exemplo e cole o código.</li>
@@ -117,8 +131,9 @@ dialog::backdrop{background:#000a}
 <div><label for="mtit">Título</label><input id="mtit" required maxlength="300"></div><div><label for="maut">Autor</label><input id="maut" maxlength="300"></div><button class="p">Incluir</button><p class="nota" id="mmsg" role="status"></p></form></dialog>
 
 <dialog id="cop" aria-labelledby="ct"><div class="dl"><button class="fecha" data-f>Fechar</button><h2 id="ct">Cópia de segurança</h2>
-<p style="margin:0">Seus livros, opiniões e fotos ficam só neste aparelho. Guarde uma cópia no app Arquivos ou no iCloud Drive para não perder tudo se apagar o app ou trocar de celular.</p>
-<div class="linha"><button class="p" id="faz">Preparar cópia</button><button id="volta">Restaurar uma cópia</button></div><input id="arqc" type="file" accept=".json,application/json" hidden><p class="nota" id="copmsg" role="status"></p></div></dialog>
+<p style="margin:0">Seus livros, opiniões e fotos ficam só neste aparelho. Guarde uma cópia no iCloud Drive para não perder tudo se apagar o app ou trocar de aparelho.</p>
+<p style="margin:0"><b>Para usar no iPhone e no Mac:</b> salve a cópia em um, abra no outro com “Juntar uma cópia”. Se um livro mudou nos dois, vale a mudança mais recente dele.</p>
+<div class="linha"><button class="p" id="faz">Preparar cópia</button><button id="volta">Juntar uma cópia</button></div><input id="arqc" type="file" accept=".json,application/json" hidden><p class="nota" id="copmsg" role="status"></p></div></dialog>
 
 <script type="text/plain" id="favorito">
 (async()=>{
@@ -179,6 +194,8 @@ roda();
 </script>
 <script>
 {
+// computador: ponteiro de mouse, sem tela de toque (o iPad se apresenta como Mac, mas tem toque)
+const MAC=navigator.maxTouchPoints<2&&!/iPhone|iPad|Android/.test(navigator.userAgent);document.body.classList.toggle('mac',MAC);
 const $=i=>document.getElementById(i),EST={n:'Não lido',l:'Lendo',s:'Lido'};
 let pronto=false,aba='',atual=null;
 const S={biblioteca:null,notas:null,manuais:null};
@@ -234,7 +251,7 @@ function pinta(){
 // gravação: uma por vez em cada documento
 const filas={};
 function grava(id,campos){
-  const v=notas[id]={...notas[id],...campos};pend[id]=(pend[id]||0)+1;
+  const v=notas[id]={...notas[id],...campos,em:Date.now()};pend[id]=(pend[id]||0)+1;
   return filas[id]=(filas[id]||Promise.resolve()).catch(()=>{}).then(()=>tx('docs','readwrite',s=>s.put(v,'notas/'+id))).finally(()=>pend[id]--).then(mudou);
 }
 async function muda(id,campos){const antes=notas[id];const p=grava(id,campos);detalhe();pinta();try{await p}catch(e){notas[id]=antes;aviso(erro(e));detalhe();pinta()}}
@@ -267,7 +284,11 @@ $('excluir').onclick=async()=>{const x=$('excluir');if(!x.dataset.ok){x.dataset.
   const id=atual,f=notas[id]?.fotos||[];clearTimeout(tOp);tOp=null;try{await filas[id]?.catch(()=>{});await db.del('manuais/'+id);await db.del('notas/'+id);$('opiniao').value=notas[id]?.opiniao||'';$('det').close();f.forEach(a=>fotos.apaga(a).catch(()=>{}))}catch(e){aviso(erro(e))}};
 $('addfoto').onclick=()=>$('arq').click();
 async function reduz(file){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
-$('arq').onchange=async()=>{const id=atual,fs=[...$('arq').files];$('arq').value='';let n=0,ruim=0,er;$('addfoto').disabled=true;
+$('arq').onchange=()=>{const f=[...$('arq').files];$('arq').value='';recebe(f)};
+$('det').ondragover=e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();$('det').classList.add('solta')}};
+$('det').ondragleave=()=>$('det').classList.remove('solta');
+$('det').ondrop=e=>{$('det').classList.remove('solta');if(!e.dataTransfer.files.length)return;e.preventDefault();if(!$('addfoto').disabled)recebe([...e.dataTransfer.files])};
+const recebe=async fs=>{const id=atual;let n=0,ruim=0,er;$('addfoto').disabled=true;
   for(const f of fs){$('fmsg').textContent=`Enviando foto ${++n} de ${fs.length}…`;try{const r=await fotos.guarda(await reduz(f));await grava(id,{fotos:[...(notas[id]?.fotos||[]),r]});if(atual===id)detalhe()}catch(e){ruim++;er=e}}
   $('addfoto').disabled=false;$('fmsg').textContent=ruim?`${ruim} ${ruim>1?'fotos não foram enviadas':'foto não foi enviada'}. ${er?.name==='QuotaExceededError'?erro(er):'Tente outro arquivo de imagem.'}`:''};
 
@@ -297,9 +318,11 @@ $('bcolar').onclick=async()=>{try{importa(await navigator.clipboard.readText())}
 const copiaCodigo=async(c,m)=>{try{await navigator.clipboard.writeText(c);m.textContent='Código copiado.'}catch{let t=m.nextElementSibling;if(!t){t=el('textarea');t.readOnly=true;t.setAttribute('aria-label','Código');m.after(t)}t.value=c;t.select();m.textContent='Segure o texto abaixo, selecione tudo e copie.'}};
 const codigo=()=>$('favorito').textContent.trim();
 $('copiar').onclick=()=>copiaCodigo('javascript:'+encodeURIComponent(codigo()),$('cmsg'));
+$('arrasta').href='javascript:'+encodeURIComponent(codigo());
+$('arrasta').onclick=e=>{e.preventDefault();$('arrmsg').textContent='Não clique: arraste o botão até a barra de favoritos.'};
 $('copiaratalho').onclick=()=>copiaCodigo(codigo()+"\ncompletion('ok');",$('amsg')); // o Atalhos exige completion(); o painel segue na página
 
-$('atualizar').onclick=$('comecar').onclick=()=>{$('kmsg').textContent='';$('prim').style.order=S.biblioteca?.length?0:-1;$('kin').showModal()};
+$('atualizar').onclick=$('comecar').onclick=()=>{$('kmsg').textContent='';document.querySelectorAll('.prim').forEach(x=>x.style.order=S.biblioteca?.length?0:-1);$('kin').showModal()};
 $('mao1').onclick=$('mao2').onclick=()=>{$('mmsg').textContent='';$('man').showModal()};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('fman').onsubmit=async e=>{e.preventDefault();const t=$('mtit').value.trim();if(!t)return;if(!pronto){$('mmsg').textContent='O catálogo ainda está abrindo.';return}
@@ -316,18 +339,21 @@ $('faz').onclick=async()=>{
     const usadas=S.notas.flatMap(d=>d.data().fotos||[]),partes=['{"copiaCatalogo":1,"docs":',JSON.stringify(docs),',"fotos":{'];let i=0;
     for(const id of usadas){const f=await tx('fotos','readonly',s=>s.get(id));if(f)partes.push((i++?',':'')+JSON.stringify(id)+':'+JSON.stringify({tipo:f.tipo,b:await b64(f.buf)}))}
     partes.push('}}');const h=new Date(),n=`meus-livros-${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-${String(h.getDate()).padStart(2,'0')}.json`;
-    copia=new File(partes,n,{type:'application/json'});$('faz').textContent='Salvar cópia';$('copmsg').textContent='Cópia pronta. Toque em Salvar cópia e escolha Salvar em Arquivos.'}catch(e){$('copmsg').textContent='Não consegui preparar a cópia. Tente de novo.'}$('faz').disabled=false;return}
-  try{if(navigator.canShare?.({files:[copia]}))await navigator.share({files:[copia]});else{const a=el('a');a.href=URL.createObjectURL(copia);a.download=copia.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+    copia=new File(partes,n,{type:'application/json'});$('faz').textContent='Salvar cópia';$('copmsg').textContent=MAC?'Cópia pronta. Clique em Salvar cópia: ela vai para Transferências, e de lá você move para o iCloud Drive.':'Cópia pronta. Toque em Salvar cópia e escolha Salvar em Arquivos.'}catch(e){$('copmsg').textContent='Não consegui preparar a cópia. Tente de novo.'}$('faz').disabled=false;return}
+  try{if(!MAC&&navigator.canShare?.({files:[copia]}))await navigator.share({files:[copia]});else{const a=el('a');a.href=URL.createObjectURL(copia);a.download=copia.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
     localStorage.setItem('copia-em',Date.now());$('copmsg').textContent='Cópia enviada. Confira se ela apareceu no lugar escolhido.'}catch(e){if(e.name!=='AbortError')$('copmsg').textContent='Não consegui salvar a cópia. Tente de novo.'}};
 $('volta').onclick=()=>$('arqc').click();
-$('arqc').onchange=async()=>{const f=$('arqc').files[0];$('arqc').value='';if(!f)return;$('copmsg').textContent='Restaurando…';let d;
+$('arqc').onchange=async()=>{const f=$('arqc').files[0];$('arqc').value='';if(!f)return;$('copmsg').textContent='Juntando…';let d;
   try{d=JSON.parse(await f.text())}catch{}
   if(d?.copiaCatalogo!==1||!d.docs){$('copmsg').textContent='Este arquivo não é uma cópia do catálogo.';return}
   try{const fs=Object.entries(d.fotos||{}).map(([id,x])=>[id,{tipo:x.tipo,buf:Uint8Array.from(atob(x.b),c=>c.charCodeAt(0)).buffer}]),ds=Object.entries(d.docs).filter(([k])=>/^(biblioteca|notas|manuais)\/[\w-]+$/.test(k));
-    const bd=await idb;await new Promise((ok,no)=>{const t=bd.transaction(['docs','fotos'],'readwrite');fs.forEach(([k,v])=>t.objectStore('fotos').put(v,k));ds.forEach(([k,v])=>t.objectStore('docs').put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
-    await mudou();$('copmsg').textContent=`Cópia restaurada: ${livros.length} livros.`}catch(e){$('copmsg').textContent=erro(e)}};
+    const bd=await idb;await new Promise((ok,no)=>{const t=bd.transaction(['docs','fotos'],'readwrite');fs.forEach(([k,v])=>t.objectStore('fotos').put(v,k));ds.forEach(([k,v])=>{const o=t.objectStore('docs'),q=o.get(k);q.onsuccess=()=>{if(!q.result||(v.em||0)>=(q.result.em||0))o.put(v,k)}});t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
+    await mudou();$('copmsg').textContent=`Cópia juntada: ${livros.length} livros no catálogo.`}catch(e){$('copmsg').textContent=erro(e)}};
 
-$('instala').hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
+const app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+$('instala').hidden=app||(MAC?!!localStorage.getItem('sem-dica'):!/iPhone|iPad/.test(navigator.userAgent));
+$('entendi').onclick=()=>{localStorage.setItem('sem-dica','1');$('instala').hidden=true};
+document.querySelectorAll('dialog').forEach(d=>{let fora;d.onpointerdown=e=>fora=e.target===d;d.onclick=e=>{if(fora&&e.target===d&&d.id!=='man')d.close()}});
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 carrega().then(()=>{pronto=true;junta();pinta()},()=>{$('quando').textContent='';aviso('Não consegui abrir os dados deste aparelho. Saia da navegação privada e abra de novo.')});

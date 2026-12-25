@@ -1,8 +1,8 @@
 # Meus livros
 
-Catálogo pessoal de livros do Kindle para o iPhone. É um app web estático: não tem servidor próprio, conta nem senha.
+Catálogo pessoal de livros do Kindle para iPhone e Mac. É um app web estático: não tem servidor próprio, conta nem senha.
 
-- Livros, opiniões e fotos ficam só no aparelho (IndexedDB). Use "Cópia de segurança" no app para guardar um arquivo.
+- Livros, opiniões e fotos ficam só em cada aparelho (IndexedDB). Use "Cópia de segurança" para guardar um arquivo ou juntar os dados de dois aparelhos.
 - A lista vem de um favorito do Safari que lê a biblioteca no Kindle para Web e a copia para colar no app.
 - O leitor usa endereços internos e não oficiais da Amazon, que podem mudar.
 
